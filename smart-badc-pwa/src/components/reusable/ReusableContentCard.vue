@@ -4,10 +4,10 @@ defineProps({
         type: String,
         required: true,
     },
-    content: {
-        type: String,
-        required: true,
-    }
+    // content: {
+    //     type: String,
+    //     required: true,
+    // }
 });
 </script>
 
@@ -17,9 +17,9 @@ defineProps({
             <v-col class="d-flex">
                 <div class="title">{{ title }}</div>
             </v-col>
-            <v-col class="d-flex">
+            <!-- <v-col class="d-flex">
                 <div class="content">{{ content }}</div>
-            </v-col>
+            </v-col> -->
         </v-row>
     </v-card>
 </template>

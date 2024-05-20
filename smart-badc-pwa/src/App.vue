@@ -15,6 +15,8 @@
   <HelloWorld msg="smart-badc-pwa" />
   <PWABadge /> -->
   <router-view></router-view>
+  <!-- <div style="{width: '50vw', height: '100vh', overflow: 'scroll';}">
+  </div> -->
 </template>
 
 <style scoped>

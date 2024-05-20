@@ -8,15 +8,19 @@ defineProps({
         type: String,
         required: true,
     },
-    content: {
+    route: {
         type: String,
         required: true
     }
+    // content: {
+    //     type: String,
+    //     required: true
+    // }
 });
 </script>
 
 <template>
-    <router-link :to="{ name: 'content', query: { title: title, content: content } }">
+    <router-link :to="route">
         <v-card>
             <v-row class="d-flex flex-row align-center pa-5">
                 <v-col class="flex-grow-0">

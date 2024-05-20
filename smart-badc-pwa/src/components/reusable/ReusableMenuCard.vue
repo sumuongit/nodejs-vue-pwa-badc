@@ -25,7 +25,7 @@ defineProps({
 </script>
 
 <template>
-    <router-link :to="{ path: title, query: { title: title,  subMenus: JSON.stringify(subMenus) } }">
+    <router-link :to="route">
         <v-card>
             <v-row class="d-flex flex-column align-center pa-5">
                 <v-col cols="auto">

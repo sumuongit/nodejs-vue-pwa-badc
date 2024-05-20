@@ -9,15 +9,15 @@ const router = createRouter({
       component: () => import('../views/MenuView.vue'),
       children: [
         {
-          path: ':title',
+          path: ':menuItem',
           name: 'submenu',
           component: () => import('../views/SubMenuView.vue'),
           children: [
             {
-              path: ':title',
-              name: 'content',
-              component: () => import('../views/ContentView.vue')
-            }
+              path: ':subMenuItem',
+              name: 'submenuDetails',
+              component: () => import('../views/SubmenuDetailsView.vue')
+            },
           ]
         }
       ]

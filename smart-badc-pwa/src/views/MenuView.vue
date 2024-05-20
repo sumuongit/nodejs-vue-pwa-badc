@@ -8,21 +8,26 @@ const isMenuRoute = (name: any) => {
 </script>
 
 <template>
-    <v-container class="h-screen ma-0 pa-0">
+    <div class="h-screen w-screen">
         <template v-if="isMenuRoute($route.name)">
             <div class="d-flex flex-column justify-space-between">
-            <MenuCard></MenuCard>
-            <ToggleMenu></ToggleMenu>
+                <MenuCard></MenuCard>
             </div>
         </template>
         <template v-else>
             <router-view></router-view>
         </template>
-    </v-container>
+        <ToggleMenu class="d-flex justify-end"></ToggleMenu>
+    </div>
 </template>
 
 <style scoped>
 .v-container {
     background-color: #FAFFFD;
+}
+
+.sticky {
+    position: sticky;
+    bottom: 0;
 }
 </style>
