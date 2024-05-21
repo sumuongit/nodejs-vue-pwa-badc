@@ -2,7 +2,7 @@
     {
         "id": 1, "title": "menu-1", "iconPath": "images/home/icon-1.png", "route": "/mission-vision",
         "subMenus": [
-            { "title": "বিএডিসি\"র পটভূমি", "iconPath": "images/menus/icon-1.png", "route": "/potovumi"},
+            { "title": "বিএডিসির পটভূমি", "iconPath": "images/menus/icon-1.png", "route": "/potovumi"},
             { "title": "ভিশন", "iconPath": "images/menus/icon-2.png", "route": "/vision"},
             { "title": "মিশন", "iconPath": "images/menus/icon-3.png", "route": "/mission"}
         ]
