@@ -65,7 +65,10 @@
 
   "সার্ভিস পয়েন্ট এর অবস্থান": "Location of Service Locations",
 
-  "আপনার মতামত দিন": "Give your opinion"
-  
-
+  "আপনার মতামত দিন": "Give your opinion",
+  "পাঠান": "Send",
+  "আপনার মতামত দিন": "Send us your feedback",
+  "name": "Name",
+  "mobile": "Mobile",
+  "comment": "Comment"
 }
