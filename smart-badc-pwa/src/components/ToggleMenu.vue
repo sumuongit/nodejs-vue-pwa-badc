@@ -62,7 +62,6 @@ const preventClick = (event: Event) => {
 
         <v-btn
           class="w-25 large-btn"
-          @click.stop.prevent="preventClick"
           :class="{ 'v-btn--active': $route.name === 'submenuDetails' }"
         >
           <template #prepend>

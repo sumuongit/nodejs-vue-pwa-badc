@@ -12,7 +12,9 @@ function redirectToMap(route) {
     route.params.menuItem === "offices" &&
     route.params.subMenuItem === "location"
   ) {
-    router.push("/location");
+    router.replace("/location");
+  } else if (route.params.menuItem === "feedback") {
+    router.replace(`/contact?select=${route.params.subMenuItem}`);
   }
 }
 

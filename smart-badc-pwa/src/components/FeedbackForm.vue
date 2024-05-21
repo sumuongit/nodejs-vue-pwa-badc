@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import axios from "axios";
 import { defineEmits } from "vue";
+import { useRoute } from "vue-router";
 
 const name = ref("");
 const mobile = ref("");
@@ -37,10 +38,15 @@ const sendEmail = async () => {
   }
   isLoading.value = false;
 };
+
+const route = useRoute();
+if (route.query.select === "suggestion") category.value = categories[0];
+else if (route.query.select === "opinion") category.value = categories[1];
+else if (route.query.select === "faq") category.value = categories[2];
 </script>
 
 <template>
-  <v-container :style="{marginBottom: '100px'}">
+  <v-container :style="{ marginBottom: '100px' }">
     <v-form @submit.prevent="sendEmail" class="d-flex flex-column">
       <v-radio-group
         class="radio-group"
