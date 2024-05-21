@@ -24,56 +24,9 @@ const i18n = createI18n({
   }
 })
 
-const prefersDarkScheme = window.matchMedia("(prefers-color-scheme: dark)");
-
-// if (prefersDarkScheme.matches) {
-//   vuetify.framework.theme.global.name.value = 'dark';
-// } else {
-//   vuetify.framework.theme.global.name.value = 'light';
-// }
-
-//const updateTheme = () => {
-  //vuetify.framework.theme.global.name.value = prefersDarkScheme.matches ? 'dark' : 'light';
-//};
-
-// Listen for changes in the color scheme preference
-//prefersDarkScheme.addEventListener('change', updateTheme);
-
-// Set initial theme
-//updateTheme();
-
 const vuetify = createVuetify({
   components,
   directives,
-  theme: {
-    defaultTheme: prefersDarkScheme.matches ? 'dark' : 'light',
-    themes: {
-      light: {
-        dark: false,
-        colors: {
-          primary: '#FAFFFD',
-          secondary: '#424242',
-          accent: '#82B1FF',
-          error: '#FF5252',
-          info: '#2196F3',
-          success: '#4CAF50',
-          warning: '#FB8C00'
-        }
-      },
-      dark: {
-        dark: true,
-        colors: {
-          primary: '#FAFFFD',
-          secondary: '#424242',
-          accent: '#82B1FF',
-          error: '#FF5252',
-          info: '#2196F3',
-          success: '#4CAF50',
-          warning: '#FB8C00'
-        }
-      }
-    }
-  },
   icons: {
     defaultSet: 'mdi',
     aliases,

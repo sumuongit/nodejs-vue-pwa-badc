@@ -127,4 +127,8 @@ else if (route.query.select === "faq") category.value = categories[2];
   font-weight: 600;
   line-height: normal;
 }
+
+.v-text-field--outlined >>> fieldset {
+  border-color: 07864B;
+}
 </style>
