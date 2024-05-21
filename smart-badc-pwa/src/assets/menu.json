@@ -20,7 +20,7 @@
     {
         "id": 3, "title": "menu-3", "iconPath": "images/home/icon-3.png", "route": "/offices",
         "subMenus": [
-            { "title": "মাঠ পর্যায়ের বিভিন্ন অফিস ও স্থাপনাসমূহের জিও লোকেশনসহ ঠিকানা", "iconPath": "images/menus/icon-9.png", "route": ""},
+            { "title": "মাঠ পর্যায়ের বিভিন্ন অফিস ও স্থাপনাসমূহের জিও লোকেশনসহ ঠিকানা", "iconPath": "images/menus/icon-9.png", "route": "/location"},
             { "title": "অফিস প্রধানসহ কর্মরত জনবলের তথ্য", "iconPath": "images/menus/icon-10.png", "route": ""},
             { "title": "অফিসের কার্যক্রমসহ বিস্তারিত তথ্য", "iconPath": "images/menus/icon-11.png", "route": ""}
         ]

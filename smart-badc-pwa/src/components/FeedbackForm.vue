@@ -14,84 +14,111 @@ const formRef = ref(null);
 const emit = defineEmits(["isFormSubmitted"]);
 
 const categories = [
-    "বিভিন্ন পরামর্শ",
-    "উপদেশ",
-    "জিজ্ঞাসার জন্য এটি একটি প্লাটফর্ম",
+  "বিভিন্ন পরামর্শ",
+  "উপদেশ",
+  "জিজ্ঞাসার জন্য এটি একটি প্লাটফর্ম",
 ];
 
-const validateForm = (formRef: any) => {
-    formRef.value.validateAll();
-};
-
+const isLoading = ref(false);
 const sendEmail = async () => {
-    console.log(valid.value)
-    if (valid.value) {
-        try {
-            const response = await axios.post('https://www.anwargroup.com/contact', {
-                subject: category.value,
-                name: name.value,
-                email: mobile.value,
-                message: comment.value
-            });
-            isFormSubmitted.value = true;
-        } catch (error) {
-            //console.error('Error sending email:', error);           
-            isFormSubmitted.value = false;
-        }
-    } else {
-        isFormSubmitted.value = false;
+  isLoading.value = true;
+  try {
+    if (name.value && mobile.value && category.value && comment.value) {
+      const response = await axios.post("https://www.anwargroup.com/contact", {
+        subject: category.value,
+        name: name.value,
+        email: mobile.value,
+        message: comment.value,
+      });
+      isFormSubmitted.value = true;
+      emit("isFormSubmitted", isFormSubmitted.value);
     }
-    emit("isFormSubmitted", isFormSubmitted.value);
+  } catch (error) {
+    console.error("Error sending email:", error);
+    //alert('Failed to send email');
+  }
+  isLoading.value = false;
 };
 </script>
 
 <template>
-    <v-container>
-        <v-form ref="formRef" v-model="valid" @submit.prevent="sendEmail" class="d-flex flex-column">
-            <v-radio-group class="radio-group" inline v-model="category" label="" required>
-                <v-radio active-class="active" color="red" v-for="(cat, index) in categories" :key="index"
-                    :label="$t(cat)" :value="cat"></v-radio>
-            </v-radio-group>
+  <v-container :style="{marginBottom: '100px'}">
+    <v-form @submit.prevent="sendEmail" class="d-flex flex-column">
+      <v-radio-group
+        class="radio-group"
+        inline
+        v-model="category"
+        label=""
+        required
+      >
+        <v-radio
+          active-class="active"
+          color="green"
+          v-for="(cat, index) in categories"
+          :key="index"
+          :label="$t(cat)"
+          :value="cat"
+        ></v-radio>
+      </v-radio-group>
 
-            <v-text-field v-model="name" :label="$t('name')" variant="outlined" placeholder="Enter Your Name"
-                :rules="[(v) => !!v || 'Name is required']"></v-text-field>
+      <v-text-field
+        v-model="name"
+        :label="$t('name')"
+        variant="outlined"
+        placeholder="Enter Your Name"
+        :rules="[(v) => !!v || 'Name is required']"
+      ></v-text-field>
 
-            <v-text-field v-model="mobile" :label="$t('mobile')" variant="outlined"
-                placeholder="Enter Your Mobile Number"
-                :rules="[(v) => !!v || 'Mobile number is required']"></v-text-field>
+      <v-text-field
+        v-model="mobile"
+        :label="$t('mobile')"
+        variant="outlined"
+        placeholder="Enter Your Mobile Number"
+        :rules="[(v) => !!v || 'Mobile number is required']"
+      ></v-text-field>
 
-            <v-textarea v-model="comment" :label="$t('comment')" variant="outlined" placeholder="Give Your Comment"
-                :rules="[(v) => !!v || 'Comment is required']"></v-textarea>
+      <v-textarea
+        density="compact"
+        v-model="comment"
+        :label="$t('comment')"
+        variant="outlined"
+        placeholder="Give Your Comment"
+        :rules="[(v) => !!v || 'Comment is required']"
+      ></v-textarea>
 
-            <v-btn class="submit-btn align-self-center" type="submit" @click="validateForm(formRef)">{{ $t("পাঠান")
-                }}</v-btn>
-        </v-form>
-    </v-container>
+      <v-btn
+        :loading="isLoading"
+        class="submit-btn align-self-center"
+        type="submit"
+        >{{ $t("পাঠান") }}</v-btn
+      >
+    </v-form>
+  </v-container>
 </template>
 
 <style scoped>
 .submit-btn {
-    width: 330px;
-    height: 56px;
-    padding: 8px 32px;
-    border-radius: 100px;
-    background: #00693b;
+  width: 330px;
+  height: 56px;
+  padding: 8px 32px;
+  border-radius: 100px;
+  background: #00693b;
 
-    color: #fff;
-    text-align: center;
-    font-family: Inter;
-    font-size: 18px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: 160%;
+  color: #fff;
+  text-align: center;
+  font-family: Inter;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 160%;
 }
 
 .radio-group {
-    color: #051b44;
-    font-family: Inter;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: normal;
+  color: #051b44;
+  font-family: Inter;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
 }
 </style>

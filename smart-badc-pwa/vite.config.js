@@ -18,6 +18,10 @@ export default defineConfig({
       short_name: 'BADC',
       description: 'SMART BADC APP',
       theme_color: '#ffffff',
+      background_color: '#ffffff',
+      display: 'standalone',
+      scope: '/',
+      start_url: '/',
       "icons": [
         {
           "src": "/pwa-192x192.png",
