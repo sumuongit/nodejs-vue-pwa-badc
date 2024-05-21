@@ -8,6 +8,8 @@ const mobile = ref("");
 const category = ref("");
 const comment = ref("");
 const isFormSubmitted = ref(false);
+const valid = ref(false);
+const formRef = ref(null);
 
 const emit = defineEmits(["isFormSubmitted"]);
 
@@ -17,29 +19,38 @@ const categories = [
     "জিজ্ঞাসার জন্য এটি একটি প্লাটফর্ম",
 ];
 
+const validateForm = (formRef: any) => {
+    formRef.value.validateAll();
+};
+
 const sendEmail = async () => {
-    try {
-        const response = await axios.post('https://www.anwargroup.com/contact', {
-            subject: category.value,
-            name: name.value,
-            email: mobile.value,
-            message: comment.value
-        });
-        isFormSubmitted.value = true;
-        emit("isFormSubmitted", isFormSubmitted.value);
-    } catch (error) {
-        console.error('Error sending email:', error);
-        //alert('Failed to send email');
+    console.log(valid.value)
+    if (valid.value) {
+        try {
+            const response = await axios.post('https://www.anwargroup.com/contact', {
+                subject: category.value,
+                name: name.value,
+                email: mobile.value,
+                message: comment.value
+            });
+            isFormSubmitted.value = true;
+        } catch (error) {
+            //console.error('Error sending email:', error);           
+            isFormSubmitted.value = false;
+        }
+    } else {
+        isFormSubmitted.value = false;
     }
+    emit("isFormSubmitted", isFormSubmitted.value);
 };
 </script>
 
 <template>
     <v-container>
-        <v-form @submit.prevent="sendEmail" class="d-flex flex-column">
+        <v-form ref="formRef" v-model="valid" @submit.prevent="sendEmail" class="d-flex flex-column">
             <v-radio-group class="radio-group" inline v-model="category" label="" required>
-                <v-radio active-class="active" color="red" v-for="(cat, index) in categories" :key="index" :label="$t(cat)"
-                    :value="cat"></v-radio>
+                <v-radio active-class="active" color="red" v-for="(cat, index) in categories" :key="index"
+                    :label="$t(cat)" :value="cat"></v-radio>
             </v-radio-group>
 
             <v-text-field v-model="name" :label="$t('name')" variant="outlined" placeholder="Enter Your Name"
@@ -52,7 +63,8 @@ const sendEmail = async () => {
             <v-textarea v-model="comment" :label="$t('comment')" variant="outlined" placeholder="Give Your Comment"
                 :rules="[(v) => !!v || 'Comment is required']"></v-textarea>
 
-            <v-btn class="submit-btn align-self-center" type="submit">{{ $t("পাঠান") }}</v-btn>
+            <v-btn class="submit-btn align-self-center" type="submit" @click="validateForm(formRef)">{{ $t("পাঠান")
+                }}</v-btn>
         </v-form>
     </v-container>
 </template>

@@ -34,7 +34,8 @@ const handleFormSubmission = (value: any) => {
                 </v-col>
             </v-row>
         </v-sheet>
-        <template v-if="isFormSubmission">
+        {{ isFormSubmission }}
+        <template v-if="isFormSubmission">{{ isFormSubmission }}
             <CongratulationForm class="flex-grow-1"></CongratulationForm>
         </template>
         <template v-else>
