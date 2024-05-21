@@ -30,7 +30,7 @@ const {menu: menus} = useMenu();
 </script>
 
 <template>
-    <v-container class="w-100 pa-0">
+    <v-container class="w-100 pa-0 mb-8">
         <v-row :style="{position: 'fixed', background: 'white', zIndex: '999'}" class="w-100" justify="center">
             <v-sheet class="w-100 border-bottom">
                 <v-img src="/images/banner.png" height="142" cover>
@@ -44,7 +44,7 @@ const {menu: menus} = useMenu();
                 </v-img>
             </v-sheet>
         </v-row>
-        <v-row :style="{marginTop: '150px', marginBottom: '20px'}" class="px-2" justify="center">
+        <v-row :style="{marginTop: '150px', marginBottom: '100px'}" class="px-2" justify="center">
             <v-col cols="6" v-for="item in menus" :key="item.id" class="pa-2">
                 <ReusableMenuCard :title="item.title" :iconPath="item.iconPath" :route="item.route"
                     :subMenus="item.subMenus"></ReusableMenuCard>

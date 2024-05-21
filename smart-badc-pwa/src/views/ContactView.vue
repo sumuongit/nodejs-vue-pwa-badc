@@ -19,7 +19,7 @@ const handleFormSubmission = (value: any) => {
 </script>
 
 <template>
-  <div :style="{ width: '93vw' }">
+  <div :style="{ width: '93vw', minHeight: '100vh' }">
     <v-sheet class="w-100">
       <v-row class="d-flex flex-row align-center py-6">
         <v-col class="flex-grow-0" @click="goBack">

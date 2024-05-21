@@ -13,7 +13,7 @@ const { locale } = useI18n();
 </script>
 
 <template>
-  <div :style="{ width: '90vw' }">
+  <div :style="{ width: '90vw', minHeight: '100vh' }">
     <v-sheet class="w-100">
       <v-row class="d-flex flex-row align-center py-5">
         <v-col class="flex-grow-0" @click="goBack">
@@ -41,7 +41,7 @@ const { locale } = useI18n();
         </v-col>
       </v-row>
     </v-sheet>
-    <div class="w-100">
+    <div class="w-100" :style="{ marginBottom: '80px' }">
       <iframe
         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29212.602195620384!2d90.3442898347656!3d23.76252062351686!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b8abe8d95047%3A0xf4e31397eb15d2a5!2sBangladesh%20Agricultural%20Development%20Corporation%2C%20Sech%20Bhaban!5e0!3m2!1sen!2sbd!4v1716112546280!5m2!1sen!2sbd"
         :style="{ border: '0', height: 'calc(100vh - 160px)', width: '90vw' }"
