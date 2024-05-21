@@ -30,7 +30,7 @@ const handleFormSubmission = (value: any) => {
                     </svg>
                 </v-col>
                 <v-col class="flex-grow-1">
-                    <div class="title">আপনার মতামত দিন</div>
+                    <div class="title">{{$t("আপনার মতামত দিন")}}</div>
                 </v-col>
             </v-row>
         </v-sheet>
