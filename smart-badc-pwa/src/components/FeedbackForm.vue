@@ -38,7 +38,7 @@ const sendEmail = async () => {
     <v-container>
         <v-form @submit.prevent="sendEmail" class="d-flex flex-column">
             <v-radio-group class="radio-group" inline v-model="category" label="" required>
-                <v-radio color="primary" v-for="(cat, index) in categories" :key="index" :label="$t(cat)"
+                <v-radio active-class="active" color="red" v-for="(cat, index) in categories" :key="index" :label="$t(cat)"
                     :value="cat"></v-radio>
             </v-radio-group>
 

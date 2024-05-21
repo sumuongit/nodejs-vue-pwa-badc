@@ -8,6 +8,7 @@ import bn from './i18n/bn.json'
 import en from './i18n/en.json'
 
 import 'vuetify/styles'
+import '@mdi/font/css/materialdesignicons.css'
 import { aliases, mdi } from 'vuetify/iconsets/mdi'
 import { createVuetify } from 'vuetify'
 import * as components from 'vuetify/components'
