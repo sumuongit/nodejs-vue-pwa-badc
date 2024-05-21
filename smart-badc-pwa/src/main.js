@@ -26,15 +26,21 @@ const i18n = createI18n({
 
 const prefersDarkScheme = window.matchMedia("(prefers-color-scheme: dark)");
 
-const updateTheme = () => {
+if (prefersDarkScheme.matches) {
+  vuetify.framework.theme.global.name.value = 'dark';
+} else {
+  vuetify.framework.theme.global.name.value = 'light';
+}
+
+//const updateTheme = () => {
   //vuetify.framework.theme.global.name.value = prefersDarkScheme.matches ? 'dark' : 'light';
-};
+//};
 
 // Listen for changes in the color scheme preference
-prefersDarkScheme.addEventListener('change', updateTheme);
+//prefersDarkScheme.addEventListener('change', updateTheme);
 
 // Set initial theme
-updateTheme();
+//updateTheme();
 
 const vuetify = createVuetify({
   components,

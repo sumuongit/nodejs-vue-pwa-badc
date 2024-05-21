@@ -29,9 +29,7 @@ body {
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
-}
 
-body {
   background-color: var(--v-background-base) !important;
   color: var(--v-text-primary) !important;
 }
@@ -42,8 +40,8 @@ body {
 }
 
 .v-application--is-ltr.v-application--is-dark {
-  --v-background-base: #000000;
-  --v-text-primary: #ffffff;
+  --v-background-base: #ffffff;
+  --v-text-primary: #000000;
 }
 
 /* Light mode */
@@ -57,16 +55,16 @@ body {
 /* Dark mode */
 @media (prefers-color-scheme: dark) {
   body {
-      background-color: #000000;
-      color: #FFFFFF;
+      background-color: #FFFFFF;
+      color: #000000;
   }
 }
 
 /* Dark mode */
 @media (prefers-dark-interface) {
   body {
-      background-color: #000000;
-      color: #FFFFFF;
+      background-color: #FFFFFF;
+      color: #000000;
   }
 }
 
