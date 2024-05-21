@@ -17,25 +17,30 @@ const categories = [
   "জিজ্ঞাসার জন্য এটি একটি প্লাটফর্ম",
 ];
 
+const isLoading = ref(false);
 const sendEmail = async () => {
+  isLoading.value = true;
   try {
-    const response = await axios.post("https://www.anwargroup.com/contact", {
-      subject: category.value,
-      name: name.value,
-      email: mobile.value,
-      message: comment.value,
-    });
-    isFormSubmitted.value = true;
-    emit("isFormSubmitted", isFormSubmitted.value);
+    if (name.value && mobile.value && category.value && comment.value) {
+      const response = await axios.post("https://www.anwargroup.com/contact", {
+        subject: category.value,
+        name: name.value,
+        email: mobile.value,
+        message: comment.value,
+      });
+      isFormSubmitted.value = true;
+      emit("isFormSubmitted", isFormSubmitted.value);
+    }
   } catch (error) {
     console.error("Error sending email:", error);
     //alert('Failed to send email');
   }
+  isLoading.value = false;
 };
 </script>
 
 <template>
-  <v-container :style="{ height: 'calc(100vh - 165px)' }">
+  <v-container :style="{ height: 'calc(100vh - 90px)' }">
     <v-form @submit.prevent="sendEmail" class="d-flex flex-column">
       <v-radio-group
         class="radio-group"
@@ -79,9 +84,12 @@ const sendEmail = async () => {
         :rules="[(v) => !!v || 'Comment is required']"
       ></v-textarea>
 
-      <v-btn class="submit-btn align-self-center" type="submit">{{
-        $t("পাঠান")
-      }}</v-btn>
+      <v-btn
+        :loading="isLoading"
+        class="submit-btn align-self-center"
+        type="submit"
+        >{{ $t("পাঠান") }}</v-btn
+      >
     </v-form>
   </v-container>
 </template>

@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-  <v-container :style="{ height: 'calc(100vh - 180px)' }">
+  <v-container :style="{ height: 'calc(100vh - 90px)' }">
     <v-row class="d-flex flex-column align-center pa-5">
       <v-col cols="auto">
         <v-img

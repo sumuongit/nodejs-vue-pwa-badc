@@ -18,29 +18,27 @@ const preventClick = (event: Event) => {
 </script>
 
 <template>
-  <v-container
-    class="sticky"
-    :style="{ zIndex: '999', backgroundColor: '#fafffd' }"
-  >
-    <v-row
-      class="w-100"
-      justify="center"
-      :style="{ zIndex: '999', backgroundColor: '#fafffd' }"
+  <v-layout class="overflow-visible">
+    <v-bottom-navigation
+      bg-color="#fafffd"
+      mode="shift"
+      :height="100"
+      class="pa-5"
     >
-      <v-col cols="12" :style="{ zIndex: '999', backgroundColor: '#fafffd' }">
-        <v-btn-toggle
-          :style="{ backgroundColor: '#fafffd' }"
-          class="w-100"
-          variant="outlined"
-          divided
+      <v-btn-toggle
+        :style="{ backgroundColor: '#fafffd' }"
+        class="w-100 h-100"
+        variant="outlined"
+        divided
+      >
+        <v-btn
+          class="w-25 large-btn"
+          :class="{
+            'v-btn--active': $route.path === '/' || $route.name === 'submenu',
+          }"
+          @click="navigate('/')"
         >
-          <v-btn
-            class="w-25 large-btn"
-            :class="{
-              'v-btn--active': $route.path === '/' || $route.name === 'submenu',
-            }"
-            @click="navigate('/')"
-          >
+          <template #prepend>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -59,13 +57,15 @@ const preventClick = (event: Event) => {
                 "
               />
             </svg>
-          </v-btn>
+          </template>
+        </v-btn>
 
-          <v-btn
-            class="w-25 large-btn"
-            @click.stop="preventClick"
-            :class="{ 'v-btn--active': $route.name === 'submenuDetails' }"
-          >
+        <v-btn
+          class="w-25 large-btn"
+          @click.stop.prevent="preventClick"
+          :class="{ 'v-btn--active': $route.name === 'submenuDetails' }"
+        >
+          <template #prepend>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="25"
@@ -78,13 +78,15 @@ const preventClick = (event: Event) => {
                 :fill="$route.name === 'submenuDetails' ? '#FFFFFF' : '#00693B'"
               />
             </svg>
-          </v-btn>
+          </template>
+        </v-btn>
 
-          <v-btn
-            class="w-25 large-btn"
-            :class="{ 'v-btn--active': $route.path === '/location' }"
-            @click="navigate('/location')"
-          >
+        <v-btn
+          class="w-25 large-btn"
+          :class="{ 'v-btn--active': $route.path === '/location' }"
+          @click="navigate('/location')"
+        >
+          <template #prepend>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="25"
@@ -97,13 +99,15 @@ const preventClick = (event: Event) => {
                 :fill="$route.path === '/location' ? '#FFFFFF' : '#00693B'"
               />
             </svg>
-          </v-btn>
+          </template>
+        </v-btn>
 
-          <v-btn
-            class="w-25 large-btn"
-            :class="{ 'v-btn--active': $route.path === '/contact' }"
-            @click="navigate('/contact')"
-          >
+        <v-btn
+          class="w-25 large-btn"
+          :class="{ 'v-btn--active': $route.path === '/contact' }"
+          @click="navigate('/contact')"
+        >
+          <template #prepend>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -116,11 +120,11 @@ const preventClick = (event: Event) => {
                 :fill="$route.path === '/contact' ? '#FFFFFF' : '#00693B'"
               />
             </svg>
-          </v-btn>
-        </v-btn-toggle>
-      </v-col>
-    </v-row>
-  </v-container>
+          </template>
+        </v-btn>
+      </v-btn-toggle>
+    </v-bottom-navigation>
+  </v-layout>
 </template>
 
 <style scoped>
