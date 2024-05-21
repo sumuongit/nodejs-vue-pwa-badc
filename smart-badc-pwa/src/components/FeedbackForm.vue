@@ -15,16 +15,16 @@ const categories = ['বিভিন্ন পরামর্শ', 'উপদে
 
 const sendEmail = async () => {
     try {
-        const response = await axios.post('http://localhost:5003/send-email', {
-            category: category.value,
+        const response = await axios.post('https://www.anwargroup.com/contact', {
+            subject: category.value,
             name: name.value,
-            mobile: mobile.value,
-            comment: comment.value
+            email: mobile.value,
+            message: comment.value
         });
-        alert('Email sent successfully');
+        //alert('Email sent successfully');
     } catch (error) {
         console.error('Error sending email:', error);
-        alert('Failed to send email');
+        //alert('Failed to send email');
     }
 
     isFormSubmitted.value = true
