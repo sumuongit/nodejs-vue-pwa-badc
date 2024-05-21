@@ -8,7 +8,7 @@ const isMenuRoute = (name: any) => {
 </script>
 
 <template>
-    <div class="h-screen" :style="{width: '94vw'}">
+    <div class="h-screen" :style="{width: '93vw'}">
         <template v-if="isMenuRoute($route.name)">
             <div class="d-flex flex-column justify-space-between align-center">
                 <MenuCard></MenuCard>
