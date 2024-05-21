@@ -26,11 +26,11 @@ const i18n = createI18n({
 
 const prefersDarkScheme = window.matchMedia("(prefers-color-scheme: dark)");
 
-if (prefersDarkScheme.matches) {
-  vuetify.framework.theme.global.name.value = 'dark';
-} else {
-  vuetify.framework.theme.global.name.value = 'light';
-}
+// if (prefersDarkScheme.matches) {
+//   vuetify.framework.theme.global.name.value = 'dark';
+// } else {
+//   vuetify.framework.theme.global.name.value = 'light';
+// }
 
 //const updateTheme = () => {
   //vuetify.framework.theme.global.name.value = prefersDarkScheme.matches ? 'dark' : 'light';
