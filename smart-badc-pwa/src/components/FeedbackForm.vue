@@ -35,7 +35,7 @@ const sendEmail = async () => {
 </script>
 
 <template>
-  <v-container :style="{ height: 'calc(100vh - 180px)' }">
+  <v-container :style="{ height: 'calc(100vh - 165px)' }">
     <v-form @submit.prevent="sendEmail" class="d-flex flex-column">
       <v-radio-group
         class="radio-group"
