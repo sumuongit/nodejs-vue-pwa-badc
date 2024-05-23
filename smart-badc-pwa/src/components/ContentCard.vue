@@ -53,7 +53,7 @@ const goBack = () => {
     color: #000;
     text-align: center;
     font-family: Roboto;
-    font-size: 17px;
+    font-size: 16px;
     font-style: normal;
     font-weight: 600;
     line-height: 20px;

@@ -34,7 +34,7 @@ const {menu: menus} = useMenu();
         <v-row :style="{position: 'fixed', background: 'white', zIndex: '999'}" class="w-100" justify="center">
             <v-sheet class="w-100 border-bottom">
                 <v-img src="/images/banner.png" height="142" cover>
-                    <div class="d-flex flex-column h-100 pb-5">
+                    <div class="d-flex flex-column h-100">
                         <ToggleLanguage class="d-flex justify-end pt-5 pr-5"></ToggleLanguage>
                         <v-row class="d-flex align-center justify-center">
                             <v-img class="flex-grow-0" src="/images/logo.png" height="38" width="52"></v-img>

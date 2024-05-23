@@ -15,7 +15,7 @@ export default defineConfig({
 
     manifest: {
       name: 'SMART BADC',
-      short_name: 'BADC',
+      short_name: 'SMART BADC',
       description: 'SMART BADC APP',
       theme_color: '#ffffff',
       background_color: '#ffffff',

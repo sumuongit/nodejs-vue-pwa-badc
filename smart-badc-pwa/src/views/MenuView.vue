@@ -23,7 +23,7 @@ const isMenuRoute = (name: any) => {
 
 <style scoped>
 .v-container {
-  background-color: #fafffd;
+  background-color: #FAFFFD;
 }
 
 .sticky {

@@ -9,9 +9,9 @@ const router = useRouter();
 
 const isFormSubmission = ref(false);
 
-const goBack = () => {
-  router.back();
-};
+// const goBack = () => {
+//   router.back();
+// };
 
 const handleFormSubmission = (value: any) => {
   isFormSubmission.value = value;
@@ -22,7 +22,7 @@ const handleFormSubmission = (value: any) => {
   <div :style="{ width: '93vw', minHeight: '100vh' }">
     <v-sheet class="w-100">
       <v-row class="d-flex flex-row align-center py-6">
-        <v-col class="flex-grow-0" @click="goBack">
+        <!-- <v-col class="flex-grow-0" @click="goBack">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="20"
@@ -35,7 +35,7 @@ const handleFormSubmission = (value: any) => {
               fill="#25314C"
             />
           </svg>
-        </v-col>
+        </v-col> -->
         <v-col class="flex-grow-1">
           <div class="title">{{ $t("আপনার মতামত দিন") }}</div>
         </v-col>
@@ -56,14 +56,15 @@ const handleFormSubmission = (value: any) => {
 
 <style scoped>
 .v-container {
-  background-color: #fafffd;
+  background-color: #FAFFFD;
+  padding: 4px;
 }
 
 .title {
   color: #000;
   text-align: center;
   font-family: Roboto;
-  font-size: 17px;
+  font-size: 16px;
   font-style: normal;
   font-weight: 600;
   line-height: 20px;

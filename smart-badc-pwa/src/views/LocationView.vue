@@ -5,9 +5,9 @@ import { useRouter } from "vue-router";
 
 const router = useRouter();
 
-const goBack = () => {
-  router.back();
-};
+// const goBack = () => {
+//   router.back();
+// };
 
 const { locale } = useI18n();
 </script>
@@ -16,7 +16,7 @@ const { locale } = useI18n();
   <div :style="{ width: '90vw', minHeight: '100vh' }">
     <v-sheet class="w-100">
       <v-row class="d-flex flex-row align-center py-5">
-        <v-col class="flex-grow-0" @click="goBack">
+        <!-- <v-col class="flex-grow-0" @click="goBack">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="20"
@@ -29,7 +29,7 @@ const { locale } = useI18n();
               fill="#25314C"
             />
           </svg>
-        </v-col>
+        </v-col> -->
         <v-col>
           <div class="title">
             {{
@@ -55,4 +55,15 @@ const { locale } = useI18n();
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+.title {
+  color: #000;
+  text-align: center;
+  font-family: Roboto;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.25px;
+}
+</style>
