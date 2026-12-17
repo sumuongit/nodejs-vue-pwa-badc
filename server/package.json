@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "nodemon server.js",
     "server": "node server.js",
-    "client": "npm start --prefix ../",
-    "build": "npm run build --prefix ../",
+    "client": "npm run dev --prefix ..",
+    "build": "npm run build --prefix ..",
     "start": "concurrently \"npm run build\" \"npm run server\" \"npm run client\"",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
