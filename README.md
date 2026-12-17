@@ -121,11 +121,11 @@ Example:
 
 ```env
 PORT=5003
-GMAIL_USER=your-email@gmail.com
-GMAIL_PASS=your-gmail-app-password
+
+SECRET_KEY = 'feedback secret key'
 ```
 
-Replace the example values with your actual email configuration.
+Replace the example values with your actual configuration.
 
 Do not commit the `.env` file or expose email credentials in the repository.
 
