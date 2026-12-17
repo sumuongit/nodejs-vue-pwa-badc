@@ -2,7 +2,7 @@
 
 SMART BADC is a bilingual (Bangla and English) Progressive Web Application developed to provide a mobile-friendly interface for accessing organizational information and agricultural service-related resources of the Bangladesh Agricultural Development Corporation (BADC).
 
-The application features structured navigation, bilingual content, organizational information, service-location mapping and a public feedback facility. It also includes a Node.js and Express.js email server using Nodemailer.
+The application features structured navigation, bilingual content, organizational information, service-location mapping and a public feedback facility. 
 
 ## Features
 
@@ -11,7 +11,6 @@ The application features structured navigation, bilingual content, organizationa
 - **Organizational Information:** Presents BADC's background, vision and mission in both languages.
 - **Service Location Mapping:** Integrates Google Maps to display BADC service-location information.
 - **Feedback Facility:** Provides a form for users to submit suggestions, opinions and enquiries.
-- **Email Server:** Includes a separate Express.js server with Nodemailer for handling email submissions.
 - **Progressive Web App:** Implements a web app manifest and service-worker-based asset caching.
 - **Responsive Interface:** Uses Vuetify components to provide a mobile-friendly user experience.
 
@@ -37,8 +36,7 @@ The application features structured navigation, bilingual content, organizationa
 | Technology | Purpose |
 |---|---|
 | Node.js | JavaScript runtime |
-| Express.js 4 | HTTP server and email endpoint |
-| Nodemailer | SMTP-based email delivery |
+| Express.js 4 | HTTP server |
 | dotenv | Environment variable configuration |
 | CORS | Cross-origin request configuration |
 | body-parser | Request-body parsing |
@@ -58,7 +56,7 @@ nodejs-vue-pwa-badc/
 ├── public/                  # Static assets and PWA resources
 │
 ├── server/
-│   ├── server.js            # Express email server
+│   ├── server.js            # Express server
 │   ├── package.json         # Backend dependencies and scripts
 │   ├── package-lock.json
 │   └── .env.example         # Environment variable template
@@ -127,7 +125,7 @@ SECRET_KEY = 'feedback secret key'
 
 Replace the example values with your actual configuration.
 
-Do not commit the `.env` file or expose email credentials in the repository.
+Do not commit the `.env` file in the repository.
 
 ### 5. Run Both Applications
 
@@ -140,7 +138,7 @@ npm run start
 The command runs the following processes concurrently:
 
 - Vue production build.
-- Express email server.
+- Express server.
 - Vue development server.
 
 The frontend development server is normally available at:
@@ -207,13 +205,12 @@ For production deployment, the application should be served over HTTPS to suppor
 ## External Integrations
 
 - **Google Maps:** Embedded map for displaying BADC service-location information.
-- **Email Service:** An Express.js endpoint using Nodemailer for SMTP-based email delivery.
 - **Feedback Submission:** The frontend uses Axios to submit feedback to an external contact endpoint.
 
 ## Implementation Notes
 
 - The frontend and Express server are maintained as separate applications within the same repository.
-- The Express server provides an email endpoint, while the current frontend feedback form submits to an external contact endpoint.
+- The current frontend feedback form submits to an external contact endpoint.
 - The repository does not include a database or a complete backend content-management system.
 - The availability of individual agricultural information pages depends on their implementation in the frontend.
 
